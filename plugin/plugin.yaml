@@ -1,0 +1,36 @@
+id: alexadevices
+name: {de: Alexa Geräte, en: Alexa Devices}
+version: 0.1.0
+protocol: 1
+executable: plugin-alexadevices   # built by `make build` (go build .)
+config_schema: schema.json
+translations: i18n
+ui:
+  pages:   # admin-only; the core serves the script only to users who may see the page
+    - id: alexadevices
+      title: {de: Alexa Geräte, en: Alexa Devices}
+      icon: "mdi:amazon-alexa"
+      element: alexa-page
+      script: ui/alexa-page.js
+      min: admin
+    - id: add   # opened inside the "Gerät hinzufügen" dialog, not listed next to the overview
+      title: {de: Alexa-Geräte hinzufügen, en: Add Alexa devices}
+      icon: "mdi:amazon-alexa"
+      element: alexa-add-page
+      script: ui/alexa-page.js
+      min: admin
+  add_device:   # the entry in the central "Gerät hinzufügen" dialog
+    page: add
+    title: {de: Alexa-Geräte hinzufügen, en: Add Alexa devices}
+    description: {de: Inoffiziell – mit dem Amazon-Konto anmelden und die Echo-Geräte aus der Liste wählen; keine Eingabe von Seriennummern nötig, en: Unofficial – sign in with the Amazon account and pick the Echo devices from the list; no serial numbers to type}
+    icon: "mdi:amazon-alexa"
+  actions:   # all admin-only: they sign in to Amazon, list, add, remove and let devices speak
+    - {id: status, min: admin}
+    - {id: list, min: admin}
+    - {id: refresh, min: admin}
+    - {id: remove, min: admin}
+    - {id: login_start, min: admin}   # the password is used for this call only
+    - {id: login_otp, min: admin}
+    - {id: devices, min: admin}
+    - {id: add, min: admin}
+    - {id: speak, min: admin}

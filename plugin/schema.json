@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "poll_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 3600,
+      "default": 60,
+      "title": "alexadevices.config.poll_seconds"
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "uniqueItems": true,
+      "maxItems": 20,
+      "title": "alexadevices.config.announcements"
+    },
+    "as_announcement": {
+      "type": "boolean",
+      "default": false,
+      "title": "alexadevices.config.as_announcement"
+    }
+  }
+}
