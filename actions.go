@@ -490,7 +490,7 @@ func (h *handler) actionSpeak(ctx context.Context, payload json.RawMessage) (any
 	defer cancel()
 	if err := a.api.speak(cctx, info, in.Text, announce); err != nil {
 		if errors.Is(err, errBadText) {
-			return nil, pluginsdk.Errorf("bad_text", "text must be 1 to 500 characters")
+			return nil, pluginsdk.Errorf("bad_text", "text must be 1 to 250 characters")
 		}
 		return nil, h.commandError(a, err)
 	}

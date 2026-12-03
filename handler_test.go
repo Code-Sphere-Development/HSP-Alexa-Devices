@@ -414,7 +414,7 @@ func TestSpeakAction(t *testing.T) {
 	if seq["startNode"].(map[string]any)["type"] != "Alexa.Speak" {
 		t.Error("announce=false ignored")
 	}
-	if _, err := act(t, h, "speak", map[string]any{"serial": "G001", "text": strings.Repeat("a", 501)}); errCodeOf(err) != "bad_text" {
+	if _, err := act(t, h, "speak", map[string]any{"serial": "G001", "text": strings.Repeat("a", 251)}); errCodeOf(err) != "bad_text" {
 		t.Errorf("long text: %v", err)
 	}
 	if _, err := act(t, h, "speak", map[string]any{"serial": "G002", "text": "x"}); !errors.Is(err, pluginsdk.ErrUnavailable) {

@@ -57,7 +57,7 @@
   "alexadevices.err.cloud_unreachable": "Amazon ist nicht erreichbar. Bitte später erneut versuchen.",
   "alexadevices.err.session_expired": "Die Anmeldung ist abgelaufen. Bitte neu anmelden.",
   "alexadevices.err.too_many": "Es laufen zu viele Anmeldungen gleichzeitig. Bitte kurz warten.",
-  "alexadevices.err.bad_text": "Der Text muss 1 bis 500 Zeichen lang sein.",
+  "alexadevices.err.bad_text": "Der Text muss 1 bis 250 Zeichen lang sein.",
   "alexadevices.err.unavailable": "Das Gerät ist gerade nicht erreichbar.",
   "alexadevices.err.login_required": "Die Amazon-Anmeldung ist abgelaufen. Bitte neu anmelden.",
   "alexadevices.err.not_found": "Das Konto oder Gerät gibt es nicht mehr.",

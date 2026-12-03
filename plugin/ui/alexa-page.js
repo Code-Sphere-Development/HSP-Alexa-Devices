@@ -210,7 +210,7 @@ class AlexaPage extends HTMLElement {
     if (!devices.some((d) => d.serial === this.speak.serial)) this.speak.serial = devices[0].serial;
     const select = el('select', { id: 'speak-device' }, ...devices.map((d) => el('option', { value: d.serial, textContent: d.name, selected: d.serial === this.speak.serial })));
     select.addEventListener('change', () => { this.speak.serial = select.value; });
-    const input = el('input', { id: 'speak-text', type: 'text', value: this.speak.text, maxLength: 500, autocomplete: 'off', placeholder: tr('alexadevices.ui.speak_text_placeholder') });
+    const input = el('input', { id: 'speak-text', type: 'text', value: this.speak.text, maxLength: 250, autocomplete: 'off', placeholder: tr('alexadevices.ui.speak_text_placeholder') });
     input.addEventListener('input', () => { this.speak.text = input.value; });
     input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); this.say(devices); } });
     const send = button(tr('alexadevices.ui.speak_send'), () => this.say(devices), 'primary');

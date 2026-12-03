@@ -11,7 +11,7 @@ const (
 	defaultPollSeconds = 60
 	minPollSeconds     = 30
 	maxPollSeconds     = 3600
-	maxAnnounceLen     = 250 // max_length of the announce text capability
+	maxAnnounceLen     = maxSpeakRunes // max_length of the announce text capability (same limit as the speak action)
 )
 
 // config is the plugin configuration (all fields optional).

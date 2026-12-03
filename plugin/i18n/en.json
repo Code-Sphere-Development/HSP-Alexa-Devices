@@ -57,7 +57,7 @@
   "alexadevices.err.cloud_unreachable": "Amazon is not reachable. Please try again later.",
   "alexadevices.err.session_expired": "The sign-in expired. Please sign in again.",
   "alexadevices.err.too_many": "Too many sign-ins are running at once. Please wait a moment.",
-  "alexadevices.err.bad_text": "The text must be 1 to 500 characters long.",
+  "alexadevices.err.bad_text": "The text must be 1 to 250 characters long.",
   "alexadevices.err.unavailable": "The device is not reachable right now.",
   "alexadevices.err.login_required": "The Amazon login expired. Please sign in again.",
   "alexadevices.err.not_found": "The account or device no longer exists.",

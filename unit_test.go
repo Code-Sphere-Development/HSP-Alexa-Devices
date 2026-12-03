@@ -120,13 +120,13 @@ func TestCleanSpeech(t *testing.T) {
 	if s, ok := cleanSpeech("  Hallo\nWelt\t! "); !ok || s != "Hallo Welt !" {
 		t.Errorf("clean = %q %v", s, ok)
 	}
-	for _, in := range []string{"", "   ", "\n\t", strings.Repeat("ä", 501)} {
+	for _, in := range []string{"", "   ", "\n\t", strings.Repeat("ä", 251)} {
 		if _, ok := cleanSpeech(in); ok {
 			t.Errorf("%q accepted", in)
 		}
 	}
-	if _, ok := cleanSpeech(strings.Repeat("ä", 500)); !ok {
-		t.Error("500 runes refused")
+	if _, ok := cleanSpeech(strings.Repeat("ä", 250)); !ok {
+		t.Error("250 runes refused")
 	}
 }
 

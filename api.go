@@ -20,7 +20,7 @@ const (
 	requestTimeout = 20 * time.Second
 	maxResponse    = 4 << 20 // bytes read from any response
 	cookieLifetime = 6 * time.Hour
-	maxSpeakRunes  = 500
+	maxSpeakRunes  = 250
 
 	appName    = "Amazon Alexa"
 	appVersion = "2.2.663733"
@@ -424,7 +424,7 @@ func (a *alexaAPI) chime(ctx context.Context, d echoDevice) error {
 		"locale": a.reg.Locale, "customerId": d.Owner, "soundStringId": chimeSound})
 }
 
-var errBadText = errors.New("text must be 1 to 500 characters")
+var errBadText = errors.New("text must be 1 to 250 characters")
 
 // temperatures reads the built-in temperature sensors some Echo models have,
 // in degrees Celsius per serial number. Everything about this is best effort:
