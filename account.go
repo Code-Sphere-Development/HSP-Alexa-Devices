@@ -105,7 +105,7 @@ func (a *account) currentHealth() string {
 
 // poll reads the account once and reports devices and states.
 func (a *account) poll(ctx context.Context) {
-	out, locale, cfg := a.h.sinkAndConfig()
+	out, locale, _ := a.h.sinkAndConfig()
 	if out == nil {
 		return
 	}
@@ -172,16 +172,16 @@ func (a *account) poll(ctx context.Context) {
 			ds.online = false
 		}
 		a.mu.Unlock()
-		a.report(out, locale, cfg, ds, ok)
+		a.report(out, locale, ds, ok)
 	}
 }
 
 // report sends the device (when it changed) and the states of its capabilities.
-func (a *account) report(out sink, locale string, cfg config, ds *devState, listed bool) {
+func (a *account) report(out sink, locale string, ds *devState, listed bool) {
 	a.mu.Lock()
 	info, online, dnd, vol, temp, feat, seen := ds.info, ds.online, ds.dnd, ds.volume, ds.temp, ds.feat, ds.seen
 	a.mu.Unlock()
-	dev := buildDevice(locale, cfg, info, feat)
+	dev := buildDevice(locale, info, feat)
 	if sig := signature(dev); sig != ds.sig {
 		if err := out.UpsertDevice(dev); err != nil {
 			out.Logf("warn", "Alexa device report failed: %v", err)
@@ -235,7 +235,7 @@ func (a *account) unavailableExceptOnline(st func(string, pluginsdk.Availability
 // markAll makes every capability of the account unavailable with a reason
 // (device descriptions are reported first so they exist in the core).
 func (a *account) markAll(out sink, reason string) {
-	_, locale, cfg := a.h.sinkAndConfig()
+	_, locale, _ := a.h.sinkAndConfig()
 	a.mu.Lock()
 	list := make([]*devState, 0, len(a.devs))
 	for _, ds := range a.devs {
@@ -246,7 +246,7 @@ func (a *account) markAll(out sink, reason string) {
 		a.mu.Lock()
 		info, feat := ds.info, ds.feat
 		a.mu.Unlock()
-		dev := buildDevice(locale, cfg, info, feat)
+		dev := buildDevice(locale, info, feat)
 		if sig := signature(dev); sig != ds.sig {
 			if out.UpsertDevice(dev) != nil {
 				continue

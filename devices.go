@@ -35,13 +35,13 @@ func splitCapID(id string) (serial, key string, ok bool) {
 type features struct{ Volume, Temp bool }
 
 // buildDevice describes a device with all its capabilities.
-func buildDevice(locale string, cfg config, e echoDevice, f features) pluginsdk.Device {
+func buildDevice(locale string, e echoDevice, f features) pluginsdk.Device {
 	t := func(k string) string { return text(locale, k) }
 	caps := []pluginsdk.Capability{
 		{ExternalID: capID(e.Serial, keyOnline), Key: keyOnline, Name: t(keyOnline), Type: pluginsdk.TypeBinarySensor, DisplayHint: "connectivity"},
 		{ExternalID: capID(e.Serial, keyDND), Key: keyDND, Name: t(keyDND), Type: pluginsdk.TypeSwitch, ConfirmsState: true},
-		{ExternalID: capID(e.Serial, keyAnnounce), Key: keyAnnounce, Name: t(keyAnnounce), Type: pluginsdk.TypeSelect,
-			Attributes: map[string]any{"options": cfg.options()}},
+		{ExternalID: capID(e.Serial, keyAnnounce), Key: keyAnnounce, Name: t(keyAnnounce), Type: pluginsdk.TypeText,
+			Attributes: map[string]any{"mode": "announce", "max_length": maxAnnounceLen}},
 		{ExternalID: capID(e.Serial, keyBeep), Key: keyBeep, Name: t(keyBeep), Type: pluginsdk.TypeButton},
 	}
 	if f.Volume {

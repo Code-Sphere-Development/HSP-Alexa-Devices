@@ -55,22 +55,14 @@ func TestConfig(t *testing.T) {
 	if err != nil || c.PollSeconds != defaultPollSeconds || c.AsAnnouncement {
 		t.Errorf("default = %+v %v", c, err)
 	}
-	c, err = parseConfig(json.RawMessage(`{"poll_seconds":120,"announcements":["a","a"," b ",""],"as_announcement":true}`))
-	if err != nil || c.PollSeconds != 120 || len(c.Announcements) != 2 || c.Announcements[1] != "b" || !c.AsAnnouncement {
+	c, err = parseConfig(json.RawMessage(`{"poll_seconds":120,"as_announcement":true}`))
+	if err != nil || c.PollSeconds != 120 || !c.AsAnnouncement {
 		t.Errorf("config = %+v %v", c, err)
 	}
 	for _, bad := range []string{`{"poll_seconds":1}`, `{"poll_seconds":99999}`, `[1]`, `{"poll_seconds":"x"}`} {
 		if c, err := parseConfig(json.RawMessage(bad)); err == nil || c.PollSeconds != defaultPollSeconds {
 			t.Errorf("%s accepted: %+v", bad, c)
 		}
-	}
-	many := make([]string, 30)
-	for i := range many {
-		many[i] = strings.Repeat("x", i+1)
-	}
-	b, _ := json.Marshal(map[string]any{"announcements": many})
-	if c, _ := parseConfig(b); len(c.Announcements) != maxAnnouncements {
-		t.Errorf("%d announcements", len(c.Announcements))
 	}
 }
 

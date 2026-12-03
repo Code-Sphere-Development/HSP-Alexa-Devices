@@ -1,6 +1,5 @@
 {
   "alexadevices.config.poll_seconds": "Interval of the request to Amazon in seconds (30–3600)",
-  "alexadevices.config.announcements": "Ready-made announcements for the \"Speak announcement\" selection, one per line (at most 20, up to 200 characters each). Automations can have any text spoken.",
   "alexadevices.config.as_announcement": "Speak as an announcement with chime (like \"Announce\" in the Alexa app) instead of plain speech",
   "alexadevices.ui.refresh": "Refresh",
   "alexadevices.ui.empty": "No Alexa device added yet. Use \"Add device\" to sign in to an Amazon account.",

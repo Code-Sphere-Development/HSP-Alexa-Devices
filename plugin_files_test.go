@@ -89,12 +89,11 @@ func TestSchema(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := s.Properties["poll_seconds"]
-	if s.Type != "object" || len(s.Properties) != 3 || p.Min == nil || *p.Min != minPollSeconds || p.Max == nil || *p.Max != maxPollSeconds || p.Default != float64(defaultPollSeconds) {
+	if s.Type != "object" || len(s.Properties) != 2 || p.Min == nil || *p.Min != minPollSeconds || p.Max == nil || *p.Max != maxPollSeconds || p.Default != float64(defaultPollSeconds) {
 		t.Errorf("schema = %+v", s)
 	}
-	an := s.Properties["announcements"]
-	if an.MaxItems == nil || *an.MaxItems != maxAnnouncements || an.Items.MaxLength != maxAnnouncementLen {
-		t.Errorf("announcements = %+v", an)
+	if _, has := s.Properties["announcements"]; has {
+		t.Error("announcements option must be gone (free text replaces it)")
 	}
 	for lang, tx := range readTexts(t) {
 		for name, pr := range s.Properties {

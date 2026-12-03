@@ -15,7 +15,7 @@ Je Gerät:
 |---|---|---|
 | Online | Binärsensor (Konnektivität) | Zustand laut Amazon |
 | Nicht stören | Schalter | lesen und setzen |
-| Ansage sprechen | Auswahl | Jede Auswahl **und** jeder per Automation gesendete Text (`select_option` mit beliebigem Text, 1–500 Zeichen) wird gesprochen. Die Auswahlliste füllt die Konfiguration (`announcements`). |
+| Ansage sprechen | Text (Durchsage-Modus, bis 250 Zeichen) | Der eingegebene oder per Automation gesendete Text (`set_value`) wird gesprochen und nicht gespeichert; es gibt keinen Sollzustand. |
 | Signalton | Taste | spielt einen Klingelton |
 | Lautstärke | Zahl 0–100 % | nur wenn Amazon eine Lautstärke meldet |
 | Temperatur | Sensor | nur bei Geräten mit eingebautem Sensor, sofern Amazon ihn meldet |
@@ -44,7 +44,6 @@ nachtragen. Die Übersicht (Reihe „Alexa Geräte“) zeigt alle Geräte nach N
 ## Konfiguration
 
 * `poll_seconds` – Abfrageintervall (30–3600, Standard 60). Amazon bietet keinen Push-Kanal.
-* `announcements` – Texte für die Auswahl „Ansage sprechen“ (bis 20).
 * `as_announcement` – als Ankündigung mit Signalton sprechen.
 
 ## Was geprüft ist und was nicht

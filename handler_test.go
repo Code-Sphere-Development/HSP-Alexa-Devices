@@ -88,7 +88,7 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 		f.temps["G001"] = 21.54
 	})
 	dir := t.TempDir()
-	h, out := newHandler(t, f, dir, `{"announcements":["Essen ist fertig","Essen ist fertig","  "]}`)
+	h, out := newHandler(t, f, dir, `{}`)
 
 	// Step 1 asks for the code, the password never reaches a log or result.
 	res := mustAct(t, h, "login_start", map[string]any{"country": "de", "email": f.email, "password": f.password})
@@ -138,9 +138,9 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 	if got := out.devices["G002"]; len(got.Capabilities) != 4 { // no volume, no temperature
 		t.Errorf("G002 caps = %d", len(got.Capabilities))
 	}
-	opts := k.Capabilities[2].Attributes["options"].([]string)
-	if len(opts) != 1 || opts[0] != "Essen ist fertig" {
-		t.Errorf("options = %v", opts)
+	an := k.Capabilities[2]
+	if an.Key != "announce" || an.Type != pluginsdk.TypeText || an.Attributes["mode"] != "announce" || an.Attributes["max_length"] != maxAnnounceLen {
+		t.Errorf("announce capability = %+v", an)
 	}
 	if s := out.state("G001-online"); s.avail != pluginsdk.Available || s.rep["on"] != true {
 		t.Errorf("online = %+v", s)
@@ -175,7 +175,7 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 	if err := h.Command(ctx, "G001-volume", "set_value", map[string]any{"value": 160.0}); errCodeOf(err) != "invalid_args" {
 		t.Errorf("volume range: %v", err)
 	}
-	if err := h.Command(ctx, "G001-announce", "select_option", map[string]any{"option": "Das Essen ist fertig"}); err != nil {
+	if err := h.Command(ctx, "G001-announce", "set_value", map[string]any{"value": "Das Essen ist fertig"}); err != nil {
 		t.Fatal(err)
 	}
 	if err := h.Command(ctx, "G001-beep", "press", nil); err != nil {
@@ -198,7 +198,7 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 	if err := h.Command(ctx, "G999-beep", "press", nil); errCodeOf(err) != "invalid_args" {
 		t.Errorf("unknown: %v", err)
 	}
-	if err := h.Command(ctx, "G001-announce", "select_option", map[string]any{"option": "  "}); errCodeOf(err) != "invalid_args" {
+	if err := h.Command(ctx, "G001-announce", "set_value", map[string]any{"value": "  "}); errCodeOf(err) != "invalid_args" {
 		t.Errorf("empty text: %v", err)
 	}
 
@@ -425,7 +425,7 @@ func TestSpeakAction(t *testing.T) {
 	}
 }
 
-func TestConfigChangedReportsOptionsAgain(t *testing.T) {
+func TestConfigChanged(t *testing.T) {
 	f := newFake(t)
 	h, out := newHandler(t, f, t.TempDir(), `{}`)
 	a := addAll(t, f, h)
@@ -434,13 +434,6 @@ func TestConfigChangedReportsOptionsAgain(t *testing.T) {
 	a.poll(context.Background())
 	if out.upserts != before {
 		t.Error("unchanged devices were reported again")
-	}
-	if err := h.ConfigChanged(context.Background(), json.RawMessage(`{"announcements":["Hallo"]}`)); err != nil {
-		t.Fatal(err)
-	}
-	a.poll(context.Background())
-	if out.upserts == before {
-		t.Error("changed options not reported")
 	}
 	if err := h.ConfigChanged(context.Background(), json.RawMessage(`{"poll_seconds":5}`)); err == nil {
 		t.Error("poll_seconds below the minimum accepted")

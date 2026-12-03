@@ -219,8 +219,8 @@ func (h *handler) Command(ctx context.Context, extCapID, name string, args map[s
 			a.mu.Unlock()
 			_ = out.StateWithReason(extCapID, pluginsdk.Available, "", map[string]any{"on": on})
 		}
-	case key == keyAnnounce && name == "select_option":
-		s, _ := args["option"].(string)
+	case key == keyAnnounce && name == "set_value":
+		s, _ := args["value"].(string)
 		err = a.api.speak(ctx, info, s, asAnnouncement)
 	case key == keyBeep && name == "press":
 		err = a.api.chime(ctx, info)

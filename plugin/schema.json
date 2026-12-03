@@ -9,17 +9,6 @@
       "default": 60,
       "title": "alexadevices.config.poll_seconds"
     },
-    "announcements": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 200
-      },
-      "uniqueItems": true,
-      "maxItems": 20,
-      "title": "alexadevices.config.announcements"
-    },
     "as_announcement": {
       "type": "boolean",
       "default": false,

@@ -1,6 +1,5 @@
 {
   "alexadevices.config.poll_seconds": "Intervall der Abfrage bei Amazon in Sekunden (30–3600)",
-  "alexadevices.config.announcements": "Vorgefertigte Ansagen für die Auswahl „Ansage sprechen“, eine je Zeile (höchstens 20, je bis 200 Zeichen). Per Automation lässt sich jeder beliebige Text sprechen lassen.",
   "alexadevices.config.as_announcement": "Ansagen als Ankündigung mit Signalton sprechen (wie „Ankündigen“ in der Alexa-App) statt als schlichte Sprachausgabe",
   "alexadevices.ui.refresh": "Aktualisieren",
   "alexadevices.ui.empty": "Noch kein Alexa-Gerät hinzugefügt. Über „Gerät hinzufügen“ lässt sich ein Amazon-Konto anmelden.",
