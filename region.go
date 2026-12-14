@@ -38,6 +38,16 @@ func regionFor(country string) (region, bool) {
 	return region{}, false
 }
 
+// assocHandle names the sign-in page of the marketplace: amazon.com uses the
+// plain handle, every other marketplace the handle with its country code.
+// Amazon answers 404 with an empty page for any other combination.
+func (r region) assocHandle() string {
+	if r.Country == "us" {
+		return "amzn_dp_project_dee_ios"
+	}
+	return "amzn_dp_project_dee_ios_" + r.Country
+}
+
 func (r region) loginHost() string { return "www.amazon." + r.Domain }
 func (r region) apiHost() string   { return "api.amazon." + r.Domain }
 func (r region) alexaHost() string { return "alexa.amazon." + r.Domain }

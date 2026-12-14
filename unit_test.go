@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -211,5 +212,35 @@ func TestParsePage(t *testing.T) {
 	}
 	if p := parsePage([]byte(`not html at all`)); len(p.Forms) != 0 {
 		t.Error("garbage produced forms")
+	}
+}
+
+// Amazon serves its sign-in page only for the handle of the marketplace:
+// plain for amazon.com, with the country code everywhere else (404 otherwise).
+func TestSigninURLUsesHandleOfMarketplace(t *testing.T) {
+	want := map[string]string{"us": "amzn_dp_project_dee_ios", "de": "amzn_dp_project_dee_ios_de", "uk": "amzn_dp_project_dee_ios_uk", "jp": "amzn_dp_project_dee_ios_jp"}
+	for country, handle := range want {
+		reg, ok := regionFor(country)
+		if !ok {
+			t.Fatalf("unknown region %s", country)
+		}
+		s, err := newLoginSession(reg, reg.endpoints(), reg.hostAllowed)
+		if err != nil {
+			t.Fatal(err)
+		}
+		u, err := url.Parse(s.signinURL())
+		if err != nil {
+			t.Fatal(err)
+		}
+		q := u.Query()
+		if got := q.Get("openid.assoc_handle"); got != handle {
+			t.Errorf("%s: assoc_handle = %q, want %q", country, got, handle)
+		}
+		if got := q.Get("pageId"); got != handle {
+			t.Errorf("%s: pageId = %q, want %q", country, got, handle)
+		}
+		if u.Host != "www.amazon."+reg.Domain {
+			t.Errorf("%s: host = %q", country, u.Host)
+		}
 	}
 }
