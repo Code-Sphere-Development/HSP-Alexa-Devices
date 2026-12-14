@@ -54,6 +54,7 @@ func newFake(t *testing.T) *fakeAmazon {
 		fakeDevice("G002", "Arbeitszimmer", "A3S5BH2HU6VAYF", "ECHO", false),
 		fakeDevice("G900", "Alexa App", "A2TF17PFR55MTB", "MOBILE_APP", true),
 	}
+	delete(f.devices[1], "softwareVersion") // G002 reports no firmware
 	f.srv = httptest.NewServer(http.HandlerFunc(f.serve))
 	t.Cleanup(f.srv.Close)
 	return f
@@ -61,7 +62,7 @@ func newFake(t *testing.T) *fakeAmazon {
 
 func fakeDevice(serial, name, typ, family string, online bool) map[string]any {
 	return map[string]any{"accountName": name, "serialNumber": serial, "deviceType": typ, "deviceFamily": family,
-		"softwareVersion": "1", "online": online, "deviceOwnerCustomerId": "CUST1"}
+		"softwareVersion": "1234567", "online": online, "deviceOwnerCustomerId": "CUST1"}
 }
 
 func (f *fakeAmazon) endpoints(region) endpoints {

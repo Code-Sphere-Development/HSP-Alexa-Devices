@@ -19,6 +19,7 @@ Je Gerät:
 | Signalton | Taste | spielt einen Klingelton |
 | Lautstärke | Zahl 0–100 % | nur wenn Amazon eine Lautstärke meldet |
 | Temperatur | Sensor | nur bei Geräten mit eingebautem Sensor, sofern Amazon ihn meldet |
+| Firmware | Sensor (Diagnose) | Softwareversion laut Amazon, nur wenn gemeldet |
 
 Zusätzlich die Seitenaktion „Testansage“ auf der Übersichtsseite.
 Ansagen laufen als schlichte Sprachausgabe; mit `as_announcement` als „Ankündigung“ mit Signalton.

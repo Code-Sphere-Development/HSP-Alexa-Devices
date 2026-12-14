@@ -17,6 +17,7 @@ const (
 	keyBeep     = "beep"
 	keyVolume   = "volume"
 	keyTemp     = "temperature"
+	keyFirmware = "firmware"
 )
 
 func capID(serial, key string) string { return serial + "-" + key }
@@ -32,7 +33,7 @@ func splitCapID(id string) (serial, key string, ok bool) {
 
 // features says which optional capabilities a device has; once seen they stay,
 // so a failed side request does not make capabilities flicker.
-type features struct{ Volume, Temp bool }
+type features struct{ Volume, Temp, Firmware bool }
 
 // buildDevice describes a device with all its capabilities.
 func buildDevice(locale string, e echoDevice, f features) pluginsdk.Device {
@@ -51,6 +52,10 @@ func buildDevice(locale string, e echoDevice, f features) pluginsdk.Device {
 	if f.Temp {
 		caps = append(caps, pluginsdk.Capability{ExternalID: capID(e.Serial, keyTemp), Key: keyTemp, Name: t(keyTemp),
 			Type: pluginsdk.TypeSensor, DisplayHint: "temperature", Attributes: map[string]any{"unit": "°C"}})
+	}
+	if f.Firmware {
+		caps = append(caps, pluginsdk.Capability{ExternalID: capID(e.Serial, keyFirmware), Key: keyFirmware, Name: t(keyFirmware),
+			Type: pluginsdk.TypeSensor, Diagnostic: true, Attributes: map[string]any{"report_on_change": true}})
 	}
 	return pluginsdk.Device{ExternalID: e.Serial, Name: e.Name, Manufacturer: "Amazon", Model: e.Type,
 		Identifiers: []pluginsdk.Identifier{{Kind: "serial", Value: e.Serial}}, Capabilities: caps}

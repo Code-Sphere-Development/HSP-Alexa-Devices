@@ -153,6 +153,9 @@ func (a *account) poll(ctx context.Context) {
 		a.mu.Lock()
 		if ok {
 			ds.info, ds.seen, ds.online = e, true, e.Online
+			if e.Software != "" {
+				ds.feat.Firmware = true
+			}
 			if derr == nil {
 				if v, has := dnd[serial]; has {
 					ds.dnd = v
@@ -210,6 +213,9 @@ func (a *account) report(out sink, locale string, ds *devState, listed bool) {
 	if feat.Volume {
 		st(keyVolume, pluginsdk.Available, "", map[string]any{"value": vol})
 	}
+	if feat.Firmware {
+		st(keyFirmware, pluginsdk.Available, "", map[string]any{"value": info.Software})
+	}
 	if feat.Temp {
 		if temp != nil {
 			st(keyTemp, pluginsdk.Available, "", map[string]any{"value": *temp})
@@ -226,6 +232,9 @@ func (a *account) unavailableExceptOnline(st func(string, pluginsdk.Availability
 	}
 	if f.Temp {
 		keys = append(keys, keyTemp)
+	}
+	if f.Firmware {
+		keys = append(keys, keyFirmware)
 	}
 	for _, k := range keys {
 		st(k, pluginsdk.Unavailable, reason, nil)

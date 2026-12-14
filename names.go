@@ -20,14 +20,14 @@ func normalizeLocale(locale string) string {
 
 var textDE = map[string]string{
 	"online": "Online", "dnd": "Nicht stören", "announce": "Ansage sprechen",
-	"beep": "Signalton", "volume": "Lautstärke", "temperature": "Temperatur",
+	"beep": "Signalton", "volume": "Lautstärke", "temperature": "Temperatur", "firmware": "Firmware",
 	"no_response": "Gerät nicht erreichbar", "cloud_unreachable": "Amazon nicht erreichbar",
 	"login_required": "Anmeldung abgelaufen – bitte neu anmelden",
 }
 
 var textEN = map[string]string{
 	"online": "Online", "dnd": "Do not disturb", "announce": "Speak announcement",
-	"beep": "Chime", "volume": "Volume", "temperature": "Temperature",
+	"beep": "Chime", "volume": "Volume", "temperature": "Temperature", "firmware": "Firmware",
 	"no_response": "Device not reachable", "cloud_unreachable": "Amazon not reachable",
 	"login_required": "Login expired – please sign in again",
 }

@@ -132,10 +132,10 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 	a := h.accounts[onlyKey(h)]
 	a.poll(context.Background())
 	k := out.devices["G001"]
-	if k.Name != "Küche" || k.Manufacturer != "Amazon" || len(k.Capabilities) != 6 {
+	if k.Name != "Küche" || k.Manufacturer != "Amazon" || len(k.Capabilities) != 7 {
 		t.Fatalf("device = %+v", k)
 	}
-	if got := out.devices["G002"]; len(got.Capabilities) != 4 { // no volume, no temperature
+	if got := out.devices["G002"]; len(got.Capabilities) != 4 { // no volume, no temperature, no firmware
 		t.Errorf("G002 caps = %d", len(got.Capabilities))
 	}
 	an := k.Capabilities[2]
@@ -150,6 +150,23 @@ func TestFlowLoginAddPollCommands(t *testing.T) {
 	}
 	if s := out.state("G001-temperature"); s.rep["value"] != 21.5 {
 		t.Errorf("temperature = %+v", s)
+	}
+	fw := k.Capabilities[6]
+	if fw.Key != "firmware" || fw.Type != pluginsdk.TypeSensor || !fw.Diagnostic || fw.Name != "Firmware" || fw.Attributes["report_on_change"] != true {
+		t.Errorf("firmware capability = %+v", fw)
+	}
+	if s := out.state("G001-firmware"); s.avail != pluginsdk.Available || s.rep["value"] != "1234567" {
+		t.Errorf("firmware = %+v", s)
+	}
+	for _, c := range out.devices["G002"].Capabilities {
+		if c.Key == "firmware" {
+			t.Error("G002 reports no firmware but has the capability")
+		}
+	}
+	for i, key := range []string{"online", "dnd", "announce", "beep", "volume", "temperature"} { // existing keys unchanged
+		if k.Capabilities[i].Key != key {
+			t.Errorf("capability %d = %s, want %s", i, k.Capabilities[i].Key, key)
+		}
 	}
 	if s := out.state("G002-online"); s.rep["on"] != false {
 		t.Errorf("G002 online = %+v", s)
