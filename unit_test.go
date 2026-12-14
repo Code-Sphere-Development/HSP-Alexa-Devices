@@ -244,3 +244,30 @@ func TestSigninURLUsesHandleOfMarketplace(t *testing.T) {
 		}
 	}
 }
+
+// Amazon's sign-in page lists the "create account" form first, with email and
+// password fields too: the credentials must go to the sign-in form only.
+func TestFormWithSkipsRegisterForm(t *testing.T) {
+	page := parsePage([]byte(`
+<form action="https://www.amazon.de/ap/register"><input name="appAction" value="REGISTER"><input name="email"><input name="password"><input name="customerName"></form>
+<form action="https://www.amazon.de/ap/signin"><input name="appAction" value="SIGNIN_PWD_COLLECT"><input name="email"><input type="password" name="password"></form>
+<form action="get"><input name="ue_back" value="1"></form>`))
+	f := page.formWith("password")
+	if f == nil || !strings.HasSuffix(f.Action, "/ap/signin") {
+		t.Fatalf("password form = %+v, want the sign-in form", f)
+	}
+	if _, ok := page.formWith("email").Fields["customerName"]; ok {
+		t.Fatal("email form is the register form")
+	}
+
+	// Only a register form: nothing to sign in with.
+	only := parsePage([]byte(`<form action="/ap/register"><input name="email"><input name="password"></form>`))
+	if only.formWith("password") != nil {
+		t.Fatal("register form chosen")
+	}
+	// A plain form without markers still works (one-time code page).
+	otp := parsePage([]byte(`<form action="/ap/cvf/verify"><input name="otpCode"></form>`))
+	if otp.formWith("otpCode") == nil {
+		t.Fatal("otp form not found")
+	}
+}

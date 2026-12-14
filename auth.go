@@ -50,13 +50,35 @@ type pageInfo struct {
 	Captcha bool
 }
 
+// formWith returns the sign-in form that has field. Amazon's sign-in page also
+// carries the "create account" form (/ap/register, appAction REGISTER) with
+// email and password fields, listed first: it is never chosen. A form that
+// is clearly the sign-in (/ap/signin or appAction SIGNIN…) wins over others.
 func (p pageInfo) formWith(field string) *formInfo {
+	var other *formInfo
 	for i := range p.Forms {
-		if _, ok := p.Forms[i].Fields[field]; ok {
-			return &p.Forms[i]
+		f := &p.Forms[i]
+		if _, ok := f.Fields[field]; !ok || f.register() {
+			continue
+		}
+		if f.signin() {
+			return f
+		}
+		if other == nil {
+			other = f
 		}
 	}
-	return nil
+	return other
+}
+
+// register reports whether f creates an account instead of signing in.
+func (f *formInfo) register() bool {
+	return strings.Contains(strings.ToLower(f.Action), "/ap/register") || strings.EqualFold(f.Fields["appAction"], "REGISTER")
+}
+
+// signin reports whether f is clearly the sign-in form.
+func (f *formInfo) signin() bool {
+	return strings.Contains(strings.ToLower(f.Action), "/ap/signin") || strings.HasPrefix(strings.ToUpper(f.Fields["appAction"]), "SIGNIN")
 }
 
 func attr(n *html.Node, key string) string {
